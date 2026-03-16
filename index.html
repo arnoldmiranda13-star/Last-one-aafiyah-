@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aafiyah ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff4e8a,#ff9ecf,#ffd6e7);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+color:white;
+}
+
+.container{
+max-width:520px;
+padding:20px;
+}
+
+h1{
+font-size:36px;
+}
+
+#typing{
+font-size:18px;
+min-height:80px;
+margin-top:10px;
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:18px;
+background:white;
+color:#ff2e7a;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.photo{
+display:none;
+margin-top:20px;
+}
+
+.photo img{
+width:280px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(255,255,255,0.8);
+animation:zoom 1.5s;
+}
+
+@keyframes zoom{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+/* fireworks */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(20);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday My Angel Aafiyah ❤️</h1>
+
+<p id="typing"></p>
+
+<button onclick="startSurprise()">Start Your Surprise</button>
+
+<div class="photo" id="photo">
+<img id="slide" src="">
+</div>
+
+<button id="chooseBtn" style="display:none;" onclick="chooseLove()">I Choose You ❤️</button>
+
+<button id="replay" style="display:none;" onclick="location.reload()">Replay ❤️</button>
+
+</div>
+
+<!-- Perfect - Ed Sheeran -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+
+/* typing love message */
+
+const text = "You are the most beautiful part of my life. Every moment with you makes my world brighter. I’m so lucky to have you. Happy Birthday my love ❤️ Forever Yours, Arnold.";
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+/* slideshow photos */
+
+const photos=[
+"https://i.postimg.cc/vZ5msYq2/IMG-20250930-WA0038.jpg",
+"https://i.postimg.cc/mk1d55L3/IMG-20221231-WA0015(1).jpg",
+"https://i.postimg.cc/L6LSqyt1/Screenshot-20260314-225607.png"
+];
+
+let index=0;
+
+function startSurprise(){
+
+document.getElementById("photo").style.display="block";
+
+setInterval(()=>{
+document.getElementById("slide").src=photos[index];
+index=(index+1)%photos.length;
+},2500);
+
+document.getElementById("chooseBtn").style.display="inline-block";
+
+}
+
+/* choose you moment */
+
+function chooseLove(){
+alert("No matter what happens in life, I will always choose you. I love you Aafiyah ❤️");
+document.getElementById("replay").style.display="inline-block";
+}
+
+/* floating hearts */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+/* fireworks */
+
+function createFirework(){
+const fw=document.createElement("div");
+fw.classList.add("firework");
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*60+"vh";
+
+document.body.appendChild(fw);
+
+setTimeout(()=>{
+fw.remove();
+},1000);
+}
+
+setInterval(createFirework,1200);
+
+</script>
+
+</body>
+</html>
